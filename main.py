@@ -17,6 +17,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # Self-check against the competition gate before writing anything:
+    # the entry must be exactly one line of 1-180 characters.
+    if not 1 <= len(ENTRY) <= 180 or "\n" in ENTRY:
+        raise SystemExit("entry line must be one line of 1-180 characters")
     output_path = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
     directory = os.path.dirname(output_path)
     if directory:
